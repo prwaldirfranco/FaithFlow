@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-sm p-3">
+    <h5 class="card-title">Versículo do Dia</h5>
+    <p class="card-text" id="versiculo-text"></p>
+    <audio id="versiculo-audio" controls class="w-100"></audio>
+</div>
+
+<div class="card shadow-sm p-3 mt-3">
+    <h5>Desafio do Dia</h5>
+    <p>{{ desafio }}</p>
+    <p>Estrelas acumuladas: {{ estrelas }}</p>
+    <form action="{{ url_for('orei') }}" method="post">
+        <button type="submit" class="btn btn-success">Completei o desafio!</button>
+    </form>
+</div>
+
+<script>
+let versiculos = {{ versiculos|tojson|default('[]') }};
+let index = 0;
+
+function mudarVersiculo() {
+    if (versiculos.length > 0) {
+        document.getElementById('versiculo-text').innerText = versiculos[index];
+        document.getElementById('versiculo-audio').src = '/audio_versiculo/' + index;
+        index = (index + 1) % versiculos.length;
+    }
+}
+
+mudarVersiculo();
+setInterval(mudarVersiculo, 15000);
+</script>
+
+{% endblock %}

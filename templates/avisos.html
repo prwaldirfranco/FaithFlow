@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-sm p-3">
+    <h5 class="card-title">Avisos</h5>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="aviso" class="form-label">Novo aviso:</label>
+            <input type="text" name="aviso" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Postar Aviso</button>
+    </form>
+
+    {% if avisos %}
+    <hr>
+    <ul>
+        {% for a in avisos %}
+        <li>{{ a }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+
+{% endblock %}

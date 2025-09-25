@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h3>Cadastro</h3>
+    {% if erro %}
+    <div class="alert alert-danger">{{ erro }}</div>
+    {% endif %}
+    <form method="POST">
+        <input type="text" name="usuario" class="form-control mb-2" placeholder="Usuário" required>
+        <input type="password" name="senha" class="form-control mb-2" placeholder="Senha" required>
+        <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+    </form>
+    <p class="mt-2">Já tem conta? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

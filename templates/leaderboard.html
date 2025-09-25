@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4 animate__animated animate__fadeIn">
+    <h3 class="card-title mb-3">Leaderboard de Estrelas FaithFlow</h3>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Posição</th>
+                    <th>Usuário</th>
+                    <th>Estrelas</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user, estrelas in ranking %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ user }}</td>
+                    <td>{{ estrelas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

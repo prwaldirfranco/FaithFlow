@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Comunidade FaithFlow</h2>
+
+<div class="card mb-3 p-3 shadow-sm">
+    <form method="post" class="row g-2">
+        <div class="col-md-3">
+            <input type="text" name="nome" class="form-control" value="{{ session.user }}">
+        </div>
+        <div class="col-md-7">
+            <input type="text" name="mensagem" class="form-control" placeholder="Digite sua mensagem" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-success w-100" type="submit">Enviar</button>
+        </div>
+    </form>
+</div>
+
+<div class="list-group">
+    {% for post in chat_posts %}
+        <div class="list-group-item list-group-item-action shadow-sm mb-1">
+            <strong>{{ post.nome }}:</strong> {{ post.mensagem }}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

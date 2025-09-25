@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-3">
+    <h5 class="card-title">Gerar Plano de Fé</h5>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="desafio" class="form-label">Digite o foco do dia:</label>
+            <input type="text" class="form-control" name="desafio" id="desafio" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Gerar Plano</button>
+    </form>
+
+    {% if resposta_ia %}
+    <div class="alert alert-success mt-3">
+        <pre>{{ resposta_ia }}</pre>
+        {% if pesquisa_url %}
+        <a href="{{ pesquisa_url }}" target="_blank" class="btn btn-outline-secondary mt-2">
+            Pesquisar no Bible.com
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
